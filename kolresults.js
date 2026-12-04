@@ -32,7 +32,8 @@
   /* ยอดจริงจากระบบ (_o) ก่อนเสมอ · ช่องที่ระบบดึงไม่ได้ ใช้ยอดที่ทีมกรอก (p.mf = ช่องที่มาจากทีม) */
   function applyStats(p){ if(!p._o){ p._o={}; FS.forEach(f=>p._o[f]=p[f]==null?null:p[f]); } const m=STATS[normU(p.url)]; p.mf={}; p.man=m||null;
     FS.forEach(f=>{ if(p._o[f]!=null) p[f]=p._o[f]; else if(m&&m[f]!=null){ p[f]=m[f]; p.mf[f]=1; } else p[f]=null; }); }
-  function sumK(k){ const s={views:0,likes:0,comments:0,shares:0,eng:0}; k.posts.concat(k.pend).forEach(p=>{ ["views","likes","comments","shares"].forEach(f=>s[f]+=p[f]||0); s.eng+=eng(p); }); s.f=folN(k.fol); s.er=s.f?s.eng/s.f*100:0; s.last=k.posts.reduce((a,p)=>p.date>a?p.date:a,""); return s; }
+  function sv(s,f){ return s.n[f]?short(s[f]):"—"; }
+  function sumK(k){ const s={views:0,likes:0,comments:0,shares:0,eng:0,n:{}}; k.posts.concat(k.pend).forEach(p=>{ ["views","likes","comments","shares"].forEach(f=>{s[f]+=p[f]||0; if(p[f]!=null) s.n[f]=1;}); s.eng+=eng(p); }); s.f=folN(k.fol); s.er=s.f?s.eng/s.f*100:0; s.last=k.posts.reduce((a,p)=>p.date>a?p.date:a,""); return s; }
   function prep(){ DB.kols.forEach(k=>{ k.pend=pendingOf(k); k.posts.concat(k.pend).forEach(applyStats); k.s=sumK(k); k.has=k.posts.length+k.pend.length; }); }
   function load(){ if(DB) return Promise.resolve(DB); return fetch("kolposts.json?v="+Date.now()).then(r=>r.json()).then(j=>{ DB=j; prep(); return DB; }); }
   function loadLinks(){ return api("listKolData",[{}]).then(d=>{ LINKS=d&&Array.isArray(d.links)?d.links:[]; STATS={}; if(!LOADED){ ORDER={}; LOADED=1; } (d&&d.stats||[]).forEach(x=>STATS[normU(x.url)]=x); if(DB){ prep(); render(); } }).catch(()=>{}); }
@@ -59,8 +60,8 @@
     let ps=k.posts.slice(); if(F.pf!=="all") ps=ps.filter(p=>p.pf===F.pf); ps.sort((a,b)=>(b.views||0)-(a.views||0)||(b.date||"").localeCompare(a.date||""));
     ps=ps.concat(k.pend);
     const nums=miss||pend?`<span class="kr-c-miss">${miss?`ยังไม่มีลิงก์ · <a href="#kr-fill" data-fill="${k.no}">เติมลิงก์</a>`:`<span class="kr-badge pend">รอดึงยอด</span> ลิงก์เข้ามาแล้ว ${k.pend.length} โพสต์`}</span>`:
-      `<span class="kr-c kr-c-v"><b>${short(s.views)}</b><i style="width:${maxV?Math.max(2,s.views/maxV*100):0}%"></i></span>
-       <span class="kr-c" data-l="ไลก์">${short(s.likes)}</span><span class="kr-c" data-l="คอมเมนต์">${short(s.comments)}</span><span class="kr-c" data-l="แชร์">${short(s.shares)}</span><span class="kr-c kr-c-er" data-l="Eng.">${er(s)}</span>`;
+      `<span class="kr-c kr-c-v"><b${s.n.views?"":` class="kr-na" title="แพลตฟอร์มไม่เปิดยอดวิวของโพสต์เหล่านี้ (ไม่ใช่ 0)"`}>${sv(s,"views")}</b><i style="width:${maxV&&s.n.views?Math.max(2,s.views/maxV*100):0}%"></i></span>
+       <span class="kr-c" data-l="ไลก์">${sv(s,"likes")}</span><span class="kr-c" data-l="คอมเมนต์">${sv(s,"comments")}</span><span class="kr-c" data-l="แชร์">${sv(s,"shares")}</span><span class="kr-c kr-c-er" data-l="Eng.">${er(s)}</span>`;
     return `<div class="kr-row${miss?" is-miss":""}${open?" is-open":""}" data-no="${k.no}">
       <button type="button" class="kr-rh" data-tg="${k.no}" ${k.has?"":"disabled"} data-sub="${miss||pend?"":`❤ ${short(s.likes)} · 💬 ${short(s.comments)} · ↗ ${short(s.shares)} · Eng. ${er(s)}`}" aria-expanded="${open?"true":"false"}">
         <span class="kr-c-rk">${miss||pend?"–":i+1}</span>
