@@ -24,7 +24,7 @@
   let WHO=""; try{ WHO=localStorage.getItem("kr_who")||localStorage.getItem("kol_reviewer")||""; }catch(e){}
 
   /* ลิงก์ที่พนักงานเติม ที่ยังไม่มีใน kolposts.json → แสดงเป็นโพสต์ "รอดึงยอด" */
-  function pendingOf(k){ const have=new Set(k.posts.map(p=>normU(p.url)));
+  function pendingOf(k){ const have=new Set((k._all||k.posts).map(p=>normU(p.url)));
     return LINKS.filter(l=>(l.no&&l.no===k.no)||(!l.no&&l.name===k.name)).filter(l=>!have.has(normU(l.url))).filter((l,i,a)=>a.findIndex(x=>normU(x.url)===normU(l.url))===i)
       .map(l=>({pf:pfOf(l.url),url:l.url,date:"",text:"เพิ่มโดย "+l.by,views:null,likes:null,comments:null,shares:null,pending:true,at:l.at})); }
   const FS=["views","likes","comments","shares"];
@@ -34,7 +34,7 @@
     FS.forEach(f=>{ if(p._o[f]!=null) p[f]=p._o[f]; else if(m&&m[f]!=null){ p[f]=m[f]; p.mf[f]=1; } else p[f]=null; }); }
   function sv(s,f){ return s.n[f]?short(s[f]):"—"; }
   function sumK(k){ const s={views:0,likes:0,comments:0,shares:0,eng:0,n:{}}; k.posts.concat(k.pend).forEach(p=>{ ["views","likes","comments","shares"].forEach(f=>{s[f]+=p[f]||0; if(p[f]!=null) s.n[f]=1;}); s.eng+=eng(p); }); s.f=folN(k.fol); s.er=s.f?s.eng/s.f*100:0; s.last=k.posts.reduce((a,p)=>p.date>a?p.date:a,""); return s; }
-  function prep(){ DB.kols.forEach(k=>{ k.pend=pendingOf(k); k.posts.concat(k.pend).forEach(applyStats); k.s=sumK(k); k.has=k.posts.length+k.pend.length; }); }
+  function prep(){ DB.kols.forEach(k=>{ if(!k._all) k._all=k.posts.slice(); k._all.forEach(applyStats); /* โพสต์ที่ไม่มียอดเลย (ทั้งระบบดึงและทีมกรอก) ไม่แสดง */ k.posts=k._all.filter(p=>FS.some(f=>p[f]!=null)); k.pend=pendingOf(k); k.pend.forEach(applyStats); k.s=sumK(k); k.has=k.posts.length+k.pend.length; }); }
   function load(){ if(DB) return Promise.resolve(DB); return fetch("kolposts.json?v="+Date.now()).then(r=>r.json()).then(j=>{ DB=j; prep(); return DB; }); }
   function loadLinks(){ return api("listKolData",[{}]).then(d=>{ LINKS=d&&Array.isArray(d.links)?d.links:[]; STATS={}; if(!LOADED){ ORDER={}; LOADED=1; } (d&&d.stats||[]).forEach(x=>STATS[normU(x.url)]=x); if(DB){ prep(); render(); } }).catch(()=>{}); }
 
@@ -77,7 +77,7 @@
   function fillBox(ks){ const miss=ks.filter(k=>!k.has), pendAll=LINKS.slice().sort((a,b)=>b.at-a.at);
     const opts=ks.slice().sort((a,b)=>a.no-b.no).map(k=>`<option value="${k.no}">${k.no}. ${esc(k.name)}${k.has?"":" (ยังไม่มีลิงก์)"}</option>`).join("");
     return `<section class="box kr-fill" id="kr-fill">
-      <div class="kr-fh"><div><h2>🔗 เติมลิงก์โพสต์ที่ยังขาด</h2><p>วางลิงก์โพสต์ของ KOL ที่ยังไม่มีในหน้านี้ แล้วกดบันทึก · ทีม MIDI จะดึงยอดให้ภายหลัง ถ้าระบบดึงยอดไม่ได้ กรอกยอดเองได้ในช่อง "กรอกยอดที่ระบบดึงไม่ได้" ด้านล่าง</p></div>
+      <div class="kr-fh"><div><h2>🔗 เติมลิงก์โพสต์ที่ยังขาด</h2><p>วางลิงก์โพสต์ของ KOL ที่ยังไม่มีในหน้านี้ แล้วกดบันทึก · ทีม MIDI จะดึงยอดให้ภายหลัง</p></div>
         <label class="kr-who">ชื่อผู้กรอก <input id="kr-who" value="${esc(WHO)}" placeholder="เช่น น้องไนซ์" maxlength="60"></label></div>
       ${miss.length?`<div class="kr-missl">${miss.map(k=>`<div class="kr-mi" data-no="${k.no}">
           <div class="kr-mi-k">${avatar(k)}<span class="kr-nm"><b>${esc(k.name)}</b><span>${tier(k.tier)}${esc(k.fol)}${k.replaced?` · <em class="kr-rep">แทน ${esc(k.replaced)}</em>`:""}${k.profile&&/^https?:/.test(k.profile)?` · <a href="${esc(k.profile)}" target="_blank" rel="noopener">โปรไฟล์ ↗</a>`:""}</span></span></div>
@@ -182,7 +182,7 @@
       </div>
       <p class="kr-count">แสดง ${list.length} คน · กดที่แถวเพื่อดูโพสต์และเปิดลิงก์</p>
     </section>
-    ${statBox(ks)}`;
+`;
     $("#kr-sort").value=F.sort;
     el.querySelectorAll(".chip[data-g]").forEach(b=>b.onclick=()=>{ F[b.dataset.g]=b.dataset.v; render(); });
     $("#kr-sort").onchange=e=>{ F.sort=e.target.value; render(); };
