@@ -1,0 +1,59 @@
+/* ===== แท็บ ผลโพสต์ KOL ===== */
+.tab-kr b{background:var(--good)!important;color:#fff!important}
+#kr{display:flex;flex-direction:column;gap:14px}
+.kr-tt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kr-tt h2{margin:0}.kr-tt .btn{margin-left:auto}
+.kr-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.kr-big{background:var(--bg);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kr-big span{font-size:12px;color:var(--mute)}
+.kr-big b{font-family:var(--display);font-size:30px;line-height:1.1;color:var(--ink)}
+.kr-big b small{font-size:14px;color:var(--mute);font-weight:600}
+.kr-big em{font-style:normal;font-size:11.5px;color:var(--mute)}
+.kr-big.good{background:color-mix(in srgb,var(--good) 10%,var(--paper))}.kr-big.good b{color:var(--good)}
+.kr-big.hot{background:color-mix(in srgb,var(--brand) 9%,var(--paper))}.kr-big.hot b{color:var(--brand)}
+.kr-pfbar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:14px;gap:2px}.kr-pfbar i{background:var(--pc)}
+.kr-pfl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--ink2)}
+.kr-pfl i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--pc);margin-right:5px}
+.kr-sumnote{margin-left:auto;color:var(--mute)}
+.kr-tops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kr-tc{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;position:relative;min-width:0}
+.kr-tc:hover{border-color:var(--brand)}
+.kr-tc>div{min-width:0;flex:1}.kr-tc>div b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kr-tc>div span{font-size:11px;color:var(--mute)}
+.kr-tc strong{font-family:var(--display);font-size:20px;color:var(--brand);text-align:right;line-height:1}.kr-tc strong small{display:block;font-size:10px;color:var(--mute);font-weight:500}
+.kr-rank{position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px/22px var(--display);text-align:center}
+.kr-av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--track)}
+.kr-ini{display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--display);color:var(--mute)}
+.kr-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kr-ctl input{flex:1 1 240px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px}
+.kr-sort{font-size:13px;color:var(--mute);margin-left:auto}.kr-sort select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-left:4px}
+.kr-count{margin:0;font-size:12px;color:var(--mute)}
+.kr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.kr-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(43,43,46,.04);min-width:0}
+.kr-h{display:flex;align-items:center;gap:11px}
+.kr-h .kr-av{width:48px;height:48px}
+.kr-nm{flex:1;min-width:0}.kr-nm b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-nm span{font-size:12px;color:var(--mute)}
+.kr-tier{font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;margin-right:4px;background:var(--track);color:var(--ink2)}
+.kr-tier.t-ระดับประเทศ{background:var(--ink);color:#fff}.kr-tier.t-Micro{background:#ffe3ea;color:#b3123a}.kr-tier.t-Nano{background:#efe6ff;color:#5b31b5}
+.kr-tot{text-align:right}.kr-tot b{display:block;font-family:var(--display);font-size:24px;color:var(--brand);line-height:1}.kr-tot span{font-size:11px;color:var(--mute)}
+.kr-kpi{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute);margin:10px 0 8px;padding:8px 10px;background:var(--bg);border-radius:10px}
+.kr-kpi b{color:var(--ink);font-family:var(--display)}.kr-kpi span:last-child{margin-left:auto}
+.kr-posts{display:flex;flex-direction:column;gap:6px}
+.kr-post{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"pf pd tx open" "sts sts sts sts" "note note note note";gap:4px 8px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit}
+.kr-post:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 3%,var(--paper))}
+.kr-pf{grid-area:pf;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--pc);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.kr-tc .kr-pf{padding:1px 5px;font-size:10px}
+.kr-pd{grid-area:pd;font-size:12px;color:var(--mute);white-space:nowrap}
+.kr-tx{grid-area:tx;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.kr-open{grid-area:open;font-size:12px;color:var(--brand);font-weight:600;white-space:nowrap}
+.kr-sts{grid-area:sts;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.kr-st{font-family:var(--display);font-size:15px;font-weight:600;color:var(--ink)}.kr-st i{font-style:normal;font-size:12px;margin-right:4px;opacity:.75}
+.kr-st.na{color:#b9b9bf;font-weight:500}
+.kr-asof{font-size:11px;color:#a26f00;background:#fff4d6;border-radius:6px;padding:1px 6px}
+.kr-note{grid-area:note;font-size:11.5px;color:var(--mute)}
+.kr-miss{background:repeating-linear-gradient(135deg,var(--paper),var(--paper) 10px,#fafafb 10px,#fafafb 20px)}
+.kr-missbox{margin-top:10px;padding:10px 12px;border:1px dashed #d3d3d8;border-radius:10px;font-size:13px;color:var(--ink2)}.kr-missbox a{color:var(--brand)}
+.kr-src{font-size:11.5px;color:var(--mute);margin:0}
+@media (max-width:1100px){.kr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kr-tops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.kr-grid{grid-template-columns:1fr}.kr-sumnote{margin-left:0}.kr-sort{margin-left:0}}
+@media (max-width:520px){.kr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kr-big b{font-size:24px}.kr-tops{grid-template-columns:1fr}.kr-kpi span:last-child{margin-left:0}
+  .kr-post{grid-template-columns:auto 1fr auto;grid-template-areas:"pf pd open" "tx tx tx" "sts sts sts" "note note note"}.kr-tx{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
