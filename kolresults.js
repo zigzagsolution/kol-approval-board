@@ -77,7 +77,7 @@
   function fillBox(ks){ const miss=ks.filter(k=>!k.has), pendAll=LINKS.slice().sort((a,b)=>b.at-a.at);
     const opts=ks.slice().sort((a,b)=>a.no-b.no).map(k=>`<option value="${k.no}">${k.no}. ${esc(k.name)}${k.has?"":" (ยังไม่มีลิงก์)"}</option>`).join("");
     return `<section class="box kr-fill" id="kr-fill">
-      <div class="kr-fh"><div><h2>🔗 เติมลิงก์โพสต์ที่ยังขาด</h2><p>วางลิงก์โพสต์ของ KOL ที่ยังไม่มีในหน้านี้ แล้วกดบันทึก · ทีม MIDI จะดึงยอดให้ภายหลัง ถ้าระบบดึงยอดไม่ได้ กรอกยอดเองได้ในช่อง "กรอกยอดที่ระบบดึงไม่ได้" ด้านล่าง</p></div>
+      <div class="kr-fh"><div><h2>🔗 เติมลิงก์โพสต์ที่ยังขาด</h2><p>วางลิงก์โพสต์ของ KOL ที่ยังไม่มีในหน้านี้ แล้วกดบันทึก · ทีม MIDI จะดึงยอดให้ภายหลัง</p></div>
         <label class="kr-who">ชื่อผู้กรอก <input id="kr-who" value="${esc(WHO)}" placeholder="เช่น น้องไนซ์" maxlength="60"></label></div>
       ${miss.length?`<div class="kr-missl">${miss.map(k=>`<div class="kr-mi" data-no="${k.no}">
           <div class="kr-mi-k">${avatar(k)}<span class="kr-nm"><b>${esc(k.name)}</b><span>${tier(k.tier)}${esc(k.fol)}${k.replaced?` · <em class="kr-rep">แทน ${esc(k.replaced)}</em>`:""}${k.profile&&/^https?:/.test(k.profile)?` · <a href="${esc(k.profile)}" target="_blank" rel="noopener">โปรไฟล์ ↗</a>`:""}</span></span></div>
@@ -182,7 +182,7 @@
       </div>
       <p class="kr-count">แสดง ${list.length} คน · กดที่แถวเพื่อดูโพสต์และเปิดลิงก์</p>
     </section>
-    ${statBox(ks)}`;
+`;
     $("#kr-sort").value=F.sort;
     el.querySelectorAll(".chip[data-g]").forEach(b=>b.onclick=()=>{ F[b.dataset.g]=b.dataset.v; render(); });
     $("#kr-sort").onchange=e=>{ F.sort=e.target.value; render(); };
