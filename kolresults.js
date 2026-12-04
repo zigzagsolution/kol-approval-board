@@ -64,7 +64,7 @@
     return `<div class="kr-row${miss?" is-miss":""}${open?" is-open":""}" data-no="${k.no}">
       <button type="button" class="kr-rh" data-tg="${k.no}" ${k.has?"":"disabled"} data-sub="${miss||pend?"":`❤ ${short(s.likes)} · 💬 ${short(s.comments)} · ↗ ${short(s.shares)} · Eng. ${er(s)}`}" aria-expanded="${open?"true":"false"}">
         <span class="kr-c-rk">${miss||pend?"–":i+1}</span>
-        <span class="kr-c-k">${avatar(k)}<span class="kr-nm"><b>${esc(k.name)}</b><span>${tier(k.tier)}${esc(k.fol)} ผู้ติดตาม</span></span></span>
+        <span class="kr-c-k">${avatar(k)}<span class="kr-nm"><b>${esc(k.name)}</b><span>${tier(k.tier)}${esc(k.fol)} ผู้ติดตาม${k.replaced?` · <em class="kr-rep">แทน ${esc(k.replaced)}</em>`:""}</span></span></span>
         <span class="kr-c-pf">${Object.keys(PF).filter(p=>pfc[p]).map(p=>pfTag(p,pfc[p])).join("")}</span>
         ${nums}
         <span class="kr-chev">${k.has?"▾":""}</span>
@@ -79,7 +79,7 @@
       <div class="kr-fh"><div><h2>🔗 เติมลิงก์โพสต์ที่ยังขาด</h2><p>วางลิงก์โพสต์ของ KOL ที่ยังไม่มีในหน้านี้ แล้วกดบันทึก · ทีม MIDI จะดึงยอดให้ภายหลัง ถ้าระบบดึงยอดไม่ได้ กรอกยอดเองได้ในช่อง "กรอกยอดที่ระบบดึงไม่ได้" ด้านล่าง</p></div>
         <label class="kr-who">ชื่อผู้กรอก <input id="kr-who" value="${esc(WHO)}" placeholder="เช่น น้องไนซ์" maxlength="60"></label></div>
       ${miss.length?`<div class="kr-missl">${miss.map(k=>`<div class="kr-mi" data-no="${k.no}">
-          <div class="kr-mi-k">${avatar(k)}<span class="kr-nm"><b>${esc(k.name)}</b><span>${tier(k.tier)}${esc(k.fol)}${k.profile&&/^https?:/.test(k.profile)?` · <a href="${esc(k.profile)}" target="_blank" rel="noopener">โปรไฟล์ ↗</a>`:""}</span></span></div>
+          <div class="kr-mi-k">${avatar(k)}<span class="kr-nm"><b>${esc(k.name)}</b><span>${tier(k.tier)}${esc(k.fol)}${k.replaced?` · <em class="kr-rep">แทน ${esc(k.replaced)}</em>`:""}${k.profile&&/^https?:/.test(k.profile)?` · <a href="${esc(k.profile)}" target="_blank" rel="noopener">โปรไฟล์ ↗</a>`:""}</span></span></div>
           <div class="kr-mi-f"><input type="url" inputmode="url" placeholder="วางลิงก์โพสต์ เช่น https://www.tiktok.com/@…/video/…" data-url="${k.no}"><button type="button" class="kr-save" data-save="${k.no}">บันทึก</button></div>
         </div>`).join("")}</div>`:`<p class="kr-allok">✓ KOL ทุกคนมีลิงก์โพสต์แล้ว</p>`}
       <details class="kr-more"><summary>เพิ่มลิงก์โพสต์อื่นของ KOL ที่มีลิงก์แล้ว</summary>
