@@ -340,4 +340,25 @@ function listKolLinks() {
   return sh.getRange(2, 1, sh.getLastRow()-1, 7).getValues().filter(r => r[3]).map(r => ({ at: r[0] ? new Date(r[0]).getTime() : 0, no: Number(r[1]||0), name: String(r[2]), url: String(r[3]), by: String(r[4]), status: String(r[6]||"") }));
 }
 
-return { getData, setReview, setPhase, setPhases, setDates, setDatesMany, setPost, snapshotDates, listSnapshots, restoreSnapshot, pmLogin, requestAccess, accessStatus, approveByLink, staffLogin, listAccess, setAccess, addSuggestion, logEvents, addKolLink, listKolLinks };
+/** ยอดที่ระบบดึงไม่ได้ → พนักงานกรอกเอง (แท็บ KolStats · แถวล่าสุดของแต่ละลิงก์ชนะ) */
+const KS_HEAD_ = ["เวลา","no","ชื่อ KOL","ลิงก์","วิว","ไลก์","คอมเมนต์","แชร์","ผู้กรอก","visitor"];
+function addKolStats(p) {
+  p = p || {}; const url = String(p.url||"").trim(), name = String(p.name||"").trim().slice(0,80), by = String(p.by||"").trim().slice(0,60);
+  if (!by) throw new Error("ใส่ชื่อผู้กรอกก่อน");
+  if (!/^https:\/\//i.test(url) || url.length > 400) throw new Error("ลิงก์ไม่ถูกต้อง");
+  const nv = v => { if (v === "" || v == null) return ""; const n = Math.round(Number(String(v).replace(/[, ]/g,""))); if (!isFinite(n) || n < 0 || n > 1e9) throw new Error("ตัวเลขไม่ถูกต้อง"); return n; };
+  const row = [new Date(), Number(p.no||0), name, url, nv(p.views), nv(p.likes), nv(p.comments), nv(p.shares), by, String(p._vid||"").slice(0,40)];
+  if (row.slice(4,8).every(v => v === "")) throw new Error("กรอกตัวเลขอย่างน้อย 1 ช่อง");
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try { const sh = tab_("KolStats", KS_HEAD_); if (sh.getLastRow() > 2000) throw new Error("กรอกเกินจำนวนที่รับได้ แจ้งทีม MIDI"); sh.appendRow(row); return { ok: true }; }
+  finally { lock.releaseLock(); }
+}
+function listKolStats() {
+  const ss = reviewSheet_().getParent(); const sh = ss.getSheetByName("KolStats"); if (!sh || sh.getLastRow() < 2) return [];
+  const m = {}; sh.getRange(2, 1, sh.getLastRow()-1, 9).getValues().forEach(r => { if (!r[3]) return; const n = v => v === "" || v == null ? null : Number(v);
+    m[String(r[3]).trim()] = { at: r[0] ? new Date(r[0]).getTime() : 0, no: Number(r[1]||0), url: String(r[3]).trim(), views: n(r[4]), likes: n(r[5]), comments: n(r[6]), shares: n(r[7]), by: String(r[8]) }; });
+  return Object.keys(m).map(k => m[k]);
+}
+function listKolData() { return { links: listKolLinks(), stats: listKolStats() }; }
+
+return { getData, setReview, setPhase, setPhases, setDates, setDatesMany, setPost, snapshotDates, listSnapshots, restoreSnapshot, pmLogin, requestAccess, accessStatus, approveByLink, staffLogin, listAccess, setAccess, addSuggestion, logEvents, addKolLink, listKolLinks, addKolStats, listKolStats, listKolData };
