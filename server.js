@@ -318,4 +318,26 @@ function setup_() {
   Logger.log("Review sheet: " + sh.getParent().getUrl());
 }
 
-return { getData, setReview, setPhase, setPhases, setDates, setDatesMany, setPost, snapshotDates, listSnapshots, restoreSnapshot, pmLogin, requestAccess, accessStatus, approveByLink, staffLogin, listAccess, setAccess, addSuggestion, logEvents };
+/** หน้า "ผลโพสต์ KOL": พนักงานวางลิงก์โพสต์ที่ยังขาด → เก็บในแท็บ KolLinks แล้ว Claude ดึงยอดภายหลัง */
+const KL_HEAD_ = ["เวลา","no","ชื่อ KOL","ลิงก์","ผู้กรอก","visitor","สถานะ"];
+function addKolLink(p) {
+  p = p || {}; const url = String(p.url||"").trim(), name = String(p.name||"").trim().slice(0,80), by = String(p.by||"").trim().slice(0,60);
+  if (!name) throw new Error("เลือก KOL ก่อน");
+  if (!by) throw new Error("ใส่ชื่อผู้กรอกก่อน");
+  if (!/^https:\/\/([a-z0-9-]+\.)*(tiktok\.com|facebook\.com|fb\.watch|instagram\.com|youtube\.com|youtu\.be|x\.com|twitter\.com|threads\.(net|com)|lemon8-app\.com)\//i.test(url) || url.length > 400) throw new Error("ลิงก์ต้องเป็นโพสต์ TikTok / Facebook / Instagram / YouTube / X");
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = tab_("KolLinks", KL_HEAD_);
+    if (sh.getLastRow() > 500) throw new Error("กรอกเกินจำนวนที่รับได้ แจ้งทีม MIDI");
+    const n = sh.getLastRow(); const vals = n > 1 ? sh.getRange(2, 4, n-1, 1).getValues() : [];
+    if (vals.some(r => String(r[0]).trim() === url)) return { ok: true, dup: true };
+    sh.appendRow([new Date(), Number(p.no||0), name, url, by, String(p._vid||"").slice(0,40), "รอดึงยอด"]);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function listKolLinks() {
+  const ss = reviewSheet_().getParent(); const sh = ss.getSheetByName("KolLinks"); if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow()-1, 7).getValues().filter(r => r[3]).map(r => ({ at: r[0] ? new Date(r[0]).getTime() : 0, no: Number(r[1]||0), name: String(r[2]), url: String(r[3]), by: String(r[4]), status: String(r[6]||"") }));
+}
+
+return { getData, setReview, setPhase, setPhases, setDates, setDatesMany, setPost, snapshotDates, listSnapshots, restoreSnapshot, pmLogin, requestAccess, accessStatus, approveByLink, staffLogin, listAccess, setAccess, addSuggestion, logEvents, addKolLink, listKolLinks };
