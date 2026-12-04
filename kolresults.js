@@ -51,7 +51,7 @@
       <span class="kr-tl1"><span class="kr-pf" style="--pc:${pf.c}">${pf.n}</span><span class="kr-pd">${dTh(p.date)}</span>${tag}<span class="kr-go">↗</span></span>
       <span class="kr-tx">${esc(p.text||"(ไม่มีข้อความ)")}</span>
       <span class="kr-sts">${st("👁","views","ยอดวิว")}${st("❤","likes","ไลก์/รีแอคชัน")}${st("💬","comments","คอมเมนต์")}${st("↗","shares","แชร์")}</span>
-      ${p.note&&!(p.mf&&Object.keys(p.mf).length)?`<span class="kr-note">${esc(p.note)}</span>`:p.mf&&Object.keys(p.mf).length?`<span class="kr-note">ยอดขีดเส้นใต้ ทีมกรอกเอง โดย ${esc(p.man&&p.man.by||"-")}</span>`:""}</a>`; }
+      ${p.note&&!(p.mf&&Object.keys(p.mf).length)?`<span class="kr-note">${esc(p.note)}</span>`:""}</a>`; }
 
   /* ---------- แถว KOL (ตารางอันดับ) ---------- */
   function row(k,i,maxV){ const s=k.s, open=ALL_OPEN||OPEN[k.no];
