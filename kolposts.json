@@ -513,11 +513,25 @@
 },
 {
 "no": 18,
-"name": "นิวเมืองย่า",
+"name": "Savage Boi หนุ่มโคราชอินเตอร์",
 "tier": "Micro",
-"fol": "124K",
-"profile": "https://www.tiktok.com/@newkorat96",
-"posts": []
+"fol": "45.9K",
+"profile": "https://www.tiktok.com/@savageboier",
+"replaced": "นิวเมืองย่า",
+"posts": [
+{
+"pf": "tt",
+"date": "2026-11-30",
+"url": "https://www.tiktok.com/@savageboier/video/7713918159044021505",
+"text": "VLOG ทัวร์งาน K-BATTLE 2026 🥷🏼                  @อวดเมือง City Expo #TCED #อวดเมืองโคราช #อวดเมือง2569 #KBattle2026 #น่าเที่ยว",
+"views": 865,
+"likes": 44,
+"comments": 3,
+"shares": 9,
+"saves": 2,
+"asof": "4 ธ.ค."
+}
+]
 },
 {
 "no": 19,
@@ -708,7 +722,7 @@
 "name": "Savage Boi หนุ่มโคราชอินเตอร์",
 "tier": "Micro",
 "fol": "45.9K",
-"profile": null,
+"profile": "https://www.tiktok.com/@savageboier",
 "posts": [
 {
 "pf": "tt",
@@ -721,19 +735,6 @@
 "shares": 6,
 "asof": "4 ธ.ค.",
 "saves": 10
-},
-{
-"pf": "tt",
-"date": "2026-11-30",
-"url": "https://www.tiktok.com/@savageboier/video/7713918159044021505",
-"text": "VLOG ทัวร์งาน K-BATTLE 2026 🥷🏼                  @อวดเมือง City Expo #TCED #อวดเมืองโคราช #อวดเมือง2569 #KBattle2026 #น่าเที่ยว",
-"views": 865,
-"likes": 44,
-"comments": 3,
-"shares": 9,
-"saves": 2,
-"asof": "4 ธ.ค.",
-"new": true
 }
 ]
 },
