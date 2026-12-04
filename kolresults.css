@@ -133,3 +133,8 @@
 @media (max-width:520px){.kr-ms-f{grid-template-columns:repeat(2,minmax(0,1fr))}.kr-ms-f .kr-save{grid-column:1/-1}}
 .kr-rep{font-style:normal;color:#b45309;font-weight:600}
 .kr-c-v b.kr-na{color:#9ca3af}
+.kr-flt{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fafafa}
+.kr-frow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kr-flab{flex:none;width:72px;font-size:13px;font-weight:700;color:#6b7280}
+.kr-frow+.kr-frow{padding-top:8px;border-top:1px dashed var(--line)}
+@media(max-width:640px){.kr-flab{width:100%}}

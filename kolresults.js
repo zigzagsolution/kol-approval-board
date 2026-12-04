@@ -90,7 +90,7 @@
     </section>`; }
 
   /* ---------- กล่องกรอกยอดเอง (โพสต์ที่ระบบดึงยอดไม่ได้) ---------- */
-  function statBox(ks){ const items=[]; ks.forEach(k=>k.posts.concat(k.pend).forEach(p=>{ if(FS.some(f=>p._o[f]==null)) items.push({k,p}); }));
+  function statBox(ks){ const items=[]; ks.forEach(k=>k.posts.concat(k.pend).forEach(p=>{ if(!p.dup&&FS.some(f=>p._o[f]==null)) items.push({k,p}); }));
     if(!items.length) return "";
     const done=it=>FS.every(f=>it.p[f]!=null);
     /* ลำดับคงที่ระหว่างเปิดหน้า (ยังไม่ครบขึ้นก่อน) — กดบันทึกแล้วแถวไม่กระโดดหนี */
@@ -166,21 +166,23 @@
       </div>
     </section>
     ${fillBox(ks)}
-    ${statBox(ks)}
     <section class="box kr-list">
       <div class="kr-ctl">
         <input type="search" id="kr-q" placeholder="ค้นหาชื่อ KOL หรือข้อความในโพสต์" value="${esc(F.q)}">
         <label class="kr-sort">เรียงตาม <select id="kr-sort"><option value="views">ยอดวิวรวม</option><option value="eng">Engagement %</option><option value="fol">ผู้ติดตาม</option><option value="date">โพสต์ล่าสุด</option></select></label>
         <button type="button" class="btn" id="kr-all">${ALL_OPEN?"ยุบทั้งหมด":"กางดูโพสต์ทั้งหมด"}</button>
       </div>
-      <div class="kr-ctl"><div class="chips">${chip("pf","all","ทุกช่องทาง")}${Object.keys(PF).filter(k=>pfc[k]).map(k=>chip("pf",k,PF[k].n,pfc[k])).join("")}</div>
-        <div class="chips">${chip("tier","all","ทุกระดับ")}${["ระดับประเทศ","Micro","Nano"].map(t=>chip("tier",t,t,ks.filter(k=>k.tier===t).length)).join("")}</div></div>
+      <div class="kr-flt">
+        <div class="kr-frow"><span class="kr-flab">ระดับ KOL</span><div class="chips">${chip("tier","all","ทั้ง "+ks.length+" คน")}${["ระดับประเทศ","Micro","Nano"].map(t=>chip("tier",t,t,ks.filter(k=>k.tier===t).length)).join("")}</div></div>
+        <div class="kr-frow"><span class="kr-flab">ช่องทาง</span><div class="chips">${chip("pf","all","ทุกช่องทาง")}${Object.keys(PF).filter(k=>pfc[k]).map(k=>chip("pf",k,PF[k].n,pfc[k])).join("")}</div></div>
+      </div>
       <div class="kr-tbl">
         <div class="kr-thead"><span>#</span><span>KOL</span><span>ช่องทาง</span><span class="r">วิวรวม</span><span class="r">ไลก์</span><span class="r">คอมเมนต์</span><span class="r">แชร์</span><span class="r" title="(ไลก์+คอมเมนต์+แชร์) ÷ ผู้ติดตาม">Eng.</span><span></span></div>
         ${list.map((k,i)=>row(k,i,maxV)).join("")||`<p class="kr-none">ไม่พบ KOL ตามที่ค้นหา</p>`}
       </div>
       <p class="kr-count">แสดง ${list.length} คน · กดที่แถวเพื่อดูโพสต์และเปิดลิงก์</p>
-    </section>`;
+    </section>
+    ${statBox(ks)}`;
     $("#kr-sort").value=F.sort;
     el.querySelectorAll(".chip[data-g]").forEach(b=>b.onclick=()=>{ F[b.dataset.g]=b.dataset.v; render(); });
     $("#kr-sort").onchange=e=>{ F.sort=e.target.value; render(); };
