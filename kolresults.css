@@ -107,3 +107,27 @@
 }
 @media (max-width:520px){.kr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kr-big b{font-size:24px}.kr-mi-f{flex-wrap:wrap}.kr-mi-f input,.kr-mi-f select{flex:1 1 100%}.kr-save{flex:1}.kr-who{flex:1 1 100%}.kr-who input{flex:1}
   .kr-tops a{grid-template-columns:16px 24px minmax(0,1fr) auto 50px auto}}
+
+/* --- ยอดที่ทีมกรอกเอง --- */
+.kr-sts .man,.kr-manlg{text-decoration:underline dotted #e08a00 2px;text-underline-offset:3px}
+.kr-badge.man{background:#ffe9cc;color:#9a5300}
+.kr-ms{border:1.5px solid #f0d3a8}
+.kr-ms-prog{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:8px;min-width:200px}
+.kr-ms-prog b{font-family:var(--display);font-size:26px;color:#9a5300}.kr-ms-prog b small{font-size:13px;color:var(--mute)}
+.kr-ms-prog span{font-size:12px;color:var(--mute)}
+.kr-ms-prog i{grid-column:1/-1;height:6px;border-radius:99px;margin-top:4px;background:linear-gradient(90deg,#e08a00 var(--w),var(--track) var(--w))}
+.kr-ms-l{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.kr-ms-r{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,150px);gap:12px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.kr-ms-r.is-done{background:#fffaf3}
+.kr-ms-k{display:flex;align-items:center;gap:9px;min-width:0}.kr-ms-k .kr-nm span{display:flex;align-items:center;gap:5px}
+.kr-ms-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end}
+.kr-ms-c{display:flex;flex-direction:column;gap:2px;min-width:0}.kr-ms-c small{font-size:10.5px;color:var(--mute)}
+.kr-ms-c input{font:600 15px var(--display);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;background:#fff;text-align:right}
+.kr-ms-c input:focus{outline:2px solid #f3c45a;border-color:#e08a00}.kr-ms-c input.bad{border-color:var(--brand);background:#fff0f3}
+.kr-ms-c.sys b{font:600 15px var(--display);color:var(--mute);background:var(--bg);border-radius:8px;padding:7px 9px;text-align:right}
+.kr-save.sm{padding:8px 14px;font-size:13px}
+.kr-ms-st{font-size:12px;text-align:right}.kr-ms-st .ok{color:var(--good);font-weight:600}.kr-ms-st .err{color:var(--brand)}
+.kr-ms-more{margin-top:10px;align-self:center}
+.kr-ms{display:flex;flex-direction:column}
+@media (max-width:1100px){.kr-ms-r{grid-template-columns:1fr}.kr-ms-st{text-align:left}}
+@media (max-width:520px){.kr-ms-f{grid-template-columns:repeat(2,minmax(0,1fr))}.kr-ms-f .kr-save{grid-column:1/-1}}
