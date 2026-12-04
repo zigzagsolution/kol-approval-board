@@ -45,7 +45,7 @@
 
   /* ---------- การ์ดโพสต์ (ในแถวที่กางออก) — ความสูงเท่ากันทุกใบ ---------- */
   function tile(p){ const pf=PF[p.pf]||PF.other;
-    const st=(ic,f,lab)=>{ const v=p[f], m=p.mf&&p.mf[f]; return `<span class="${v==null?"na":m?"man":""}" title="${lab}${v==null?(p.pending?" — รอดึงยอด กรอกเองได้ที่ช่อง กรอกยอด":" — ระบบดึงไม่ได้ กรอกเองได้ที่ช่อง กรอกยอด"):": "+fmt(v)+(m?" (ทีมกรอกเอง โดย "+(p.man&&p.man.by||"-")+")":"")}"><i>${ic}</i>${v==null?"—":short(v)}</span>`; };
+    const st=(ic,f,lab)=>{ const v=p[f], m=p.mf&&p.mf[f]; return `<span class="${v==null?"na":m?"man":""}" title="${lab}${v==null?(p.pending?" — รอดึงยอด กรอกเองได้ที่ช่อง กรอกยอด":" — ระบบดึงไม่ได้ กรอกเองได้ที่ช่อง กรอกยอด"):": "+fmt(v)}"><i>${ic}</i>${v==null?"—":short(v)}</span>`; };
     const tag=p.pending&&!hasAny(p)?`<span class="kr-badge pend">รอดึงยอด</span>`:p.pending?`<span class="kr-badge man">ทีมกรอกยอด</span>`:p.asof&&p.asof!=="4 ธ.ค."?`<span class="kr-badge old">ยอด ณ ${esc(p.asof)}</span>`:"";
     return `<a class="kr-tile${p.pending?" is-pend":""}" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.note||"เปิดโพสต์")}">
       <span class="kr-tl1"><span class="kr-pf" style="--pc:${pf.c}">${pf.n}</span><span class="kr-pd">${dTh(p.date)}</span>${tag}<span class="kr-go">↗</span></span>
@@ -149,7 +149,7 @@
     const chip=(g,v,l,n)=>`<button type="button" class="chip${F[g]===v?" active":""}" data-g="${g}" data-v="${v}">${l}${n!=null?` <b>${n}</b>`:""}</button>`;
     el.innerHTML=`
     <section class="box kr-top">
-      <div class="kr-tt"><div><h2>ผลโพสต์ KOL · อวดเมืองโคราช</h2><span class="h-sub">ยอด ณ ${esc(DB.meta.asofTh)} · <span class="kr-manlg">ตัวเลขขีดเส้นใต้สีส้ม</span> = ทีมกรอกเอง (ระบบดึงไม่ได้)</span></div>
+      <div class="kr-tt"><div><h2>ผลโพสต์ KOL · อวดเมืองโคราช</h2><span class="h-sub">ยอด ณ ${esc(DB.meta.asofTh)}</span></div>
         <button class="btn" type="button" id="kr-xls">⬇ Excel ผลโพสต์</button></div>
       <div class="kr-kpis">
         <div class="kr-big good"><span>KOL โพสต์แล้ว</span><b>${DB.meta.reported}<small>/53 คน</small></b><em>เจ้าของสื่อยืนยัน</em></div>
