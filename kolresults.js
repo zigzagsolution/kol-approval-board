@@ -24,7 +24,7 @@
   let WHO=""; try{ WHO=localStorage.getItem("kr_who")||localStorage.getItem("kol_reviewer")||""; }catch(e){}
 
   /* ลิงก์ที่พนักงานเติม ที่ยังไม่มีใน kolposts.json → แสดงเป็นโพสต์ "รอดึงยอด" */
-  function pendingOf(k){ const have=new Set(k.posts.map(p=>normU(p.url)));
+  function pendingOf(k){ const have=new Set((k._all||k.posts).map(p=>normU(p.url)));
     return LINKS.filter(l=>(l.no&&l.no===k.no)||(!l.no&&l.name===k.name)).filter(l=>!have.has(normU(l.url))).filter((l,i,a)=>a.findIndex(x=>normU(x.url)===normU(l.url))===i)
       .map(l=>({pf:pfOf(l.url),url:l.url,date:"",text:"เพิ่มโดย "+l.by,views:null,likes:null,comments:null,shares:null,pending:true,at:l.at})); }
   const FS=["views","likes","comments","shares"];
@@ -34,7 +34,7 @@
     FS.forEach(f=>{ if(p._o[f]!=null) p[f]=p._o[f]; else if(m&&m[f]!=null){ p[f]=m[f]; p.mf[f]=1; } else p[f]=null; }); }
   function sv(s,f){ return s.n[f]?short(s[f]):"—"; }
   function sumK(k){ const s={views:0,likes:0,comments:0,shares:0,eng:0,n:{}}; k.posts.concat(k.pend).forEach(p=>{ ["views","likes","comments","shares"].forEach(f=>{s[f]+=p[f]||0; if(p[f]!=null) s.n[f]=1;}); s.eng+=eng(p); }); s.f=folN(k.fol); s.er=s.f?s.eng/s.f*100:0; s.last=k.posts.reduce((a,p)=>p.date>a?p.date:a,""); return s; }
-  function prep(){ DB.kols.forEach(k=>{ k.pend=pendingOf(k); k.posts.concat(k.pend).forEach(applyStats); k.s=sumK(k); k.has=k.posts.length+k.pend.length; }); }
+  function prep(){ DB.kols.forEach(k=>{ if(!k._all) k._all=k.posts.slice(); k._all.forEach(applyStats); /* โพสต์ที่ไม่มียอดเลย (ทั้งระบบดึงและทีมกรอก) ไม่แสดง */ k.posts=k._all.filter(p=>FS.some(f=>p[f]!=null)); k.pend=pendingOf(k); k.pend.forEach(applyStats); k.s=sumK(k); k.has=k.posts.length+k.pend.length; }); }
   function load(){ if(DB) return Promise.resolve(DB); return fetch("kolposts.json?v="+Date.now()).then(r=>r.json()).then(j=>{ DB=j; prep(); return DB; }); }
   function loadLinks(){ return api("listKolData",[{}]).then(d=>{ LINKS=d&&Array.isArray(d.links)?d.links:[]; STATS={}; if(!LOADED){ ORDER={}; LOADED=1; } (d&&d.stats||[]).forEach(x=>STATS[normU(x.url)]=x); if(DB){ prep(); render(); } }).catch(()=>{}); }
 
