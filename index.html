@@ -6,7 +6,7 @@
 <title>KOL Approval Board — MIDI digital</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <div class="prog" id="prog"><i></i></div>
@@ -28,6 +28,7 @@
   <button type="button" class="tab" data-tab="team">★ ทีม <span id="t-target">50</span> คน <b id="t-team">0/50</b></button>
   <button type="button" class="tab" data-tab="plan">📅 แผน 3 ระยะ <b id="t-plan">0</b></button>
   <button type="button" class="tab" data-tab="sched">🗓 ตารางโพสต์ <b id="t-sched">0</b></button>
+  <button type="button" class="tab tab-kr" data-tab="kr">📊 ผลโพสต์ KOL <b id="t-kr">53/53</b></button>
 </nav></header>
 
 <main class="wrap">
@@ -142,6 +143,8 @@
 
   <div class="page" data-page="pm" hidden><div id="pm"></div></div><!-- /pm -->
 
+  <div class="page" data-page="kr" hidden><div id="kr"></div></div><!-- /kr -->
+
   <div class="foot">
     <span>ข้อมูลอัปเดตอัตโนมัติทุก 30 วินาที · ผลพิจารณาบันทึกทันทีที่กด · ระบบบันทึกการใช้งานเพื่อติดตามการพิจารณา</span><span style="margin-left:auto;font-family:var(--display);color:var(--ink2)">MIDI digital Co., Ltd.</span>
   </div>
@@ -202,7 +205,8 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="config.js?v=1"></script>
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 <script src="planmedia.js?v=8"></script>
+<script src="kolresults.js?v=1"></script>
 </body>
 </html>

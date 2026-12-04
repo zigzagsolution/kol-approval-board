@@ -128,9 +128,9 @@ function render(){ try{ renderTimeline(); }catch(e){} try{ const qv=$("#q").valu
   $("#t-sched").textContent=tl.all.filter(d=>datesOf(d).length).length+"/"+tl.all.length;
 }
 /* ===== tabs ===== */
-const TABS=["pm","review","team","plan","sched"]; let TAB="review"; try{ TAB=localStorage.getItem("kol_tab")||"review"; }catch(e){} if(TABS.indexOf(TAB)<0) TAB="review";
+const TABS=["pm","review","team","plan","sched","kr"]; let TAB="review"; try{ TAB=localStorage.getItem("kol_tab")||"review"; }catch(e){} if(TABS.indexOf(TAB)<0) TAB="review";
 function pmOK(){ try{ return !!sessionStorage.getItem("pm_who"); }catch(e){ return false; } }
-function setTab(t){ if(TABS.indexOf(t)<0) t="review"; if(t==="pm"&&!pmOK()){ if(window.openPmGate){ openPmGate(); return; } t="review"; } TAB=t; document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t)); document.querySelectorAll(".page").forEach(p=>p.hidden=p.dataset.page!==t); try{localStorage.setItem("kol_tab",t);}catch(e){} try{ logEv("tab",t); }catch(e){} if(t==="pm"&&window.renderPM) renderPM(); if(t==="sched"&&typeof renderSched==="function"&&data.length) renderSched(teamList([...data].sort((a,b)=>(b.f||0)-(a.f||0))).all); }
+function setTab(t){ if(TABS.indexOf(t)<0) t="review"; if(t==="pm"&&!pmOK()){ if(window.openPmGate){ openPmGate(); return; } t="review"; } TAB=t; document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t)); document.querySelectorAll(".page").forEach(p=>p.hidden=p.dataset.page!==t); try{localStorage.setItem("kol_tab",t);}catch(e){} try{ logEv("tab",t); }catch(e){} if(t==="pm"&&window.renderPM) renderPM(); if(t==="kr"&&window.renderKR) renderKR(); if(t==="sched"&&typeof renderSched==="function"&&data.length) renderSched(teamList([...data].sort((a,b)=>(b.f||0)-(a.f||0))).all); }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab)); setTab(TAB);
 $("#present").onclick=()=>{ const on=document.body.classList.toggle("present"); $("#present").textContent=on?"✕ ออกจากนำเสนอ":"▶ นำเสนอ"; if(on&&document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); if(!on&&document.fullscreenElement) document.exitFullscreen().catch(()=>{}); logEv("present",on?"on":"off"); };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.body.classList.contains("present")) $("#present").click(); });
@@ -585,5 +585,5 @@ function downloadExcel(){ if(!data.length){ toast("ยังโหลดข้�
 $("#xls").onclick=downloadExcel;
 /* เริ่มต้น */
 if(ACCESS&&ACCESS.vid===VID){ gateOpen(); } else { gateShow("gate-form"); try{ const q=JSON.parse(localStorage.getItem("kol_gate_req")||"null"); if(q){ $("#g-name").value=q.name||""; $("#g-phone").value=q.phone||""; api("accessStatus",[{vid:VID}]).then(r=>{ if(r&&r.status==="approved"){ gateSave({vid:VID,name:r.name||q.name,phone:q.phone,admin:!!r.admin,at:Date.now()}); gateOpen(); } else if(r&&r.status==="pending") gateWait(q.name,q.phone); }).catch(()=>{}); } }catch(e){} }
-window.KOL={$,esc,setTab,logEv,flushLog,api,toast,render,posts:()=>POSTS,reviewer:()=>reviewer,tab:()=>TAB}; // ให้ planmedia.js ใช้
+window.KOL={$,esc,setTab,logEv,flushLog,api,toast,render,posts:()=>POSTS,reviewer:()=>reviewer,tab:()=>TAB,avSrc,xlsxLib}; // ให้ planmedia.js ใช้
 })();
