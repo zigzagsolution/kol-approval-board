@@ -2,6 +2,8 @@
    ข้อมูลมาจาก kolposts.json (Claude ดึงยอดสาธารณะผ่าน Apify แล้ว commit ไว้) — ไม่แตะหลังบ้าน/ชีต */
 (function(){
   const K=window.KOL||{}; const $=s=>document.querySelector(s);
+  /* หน้าแยก (kol-results.html) ไม่มี app.js → โหลดรูปโปรไฟล์เอง */
+  if(!K.avSrc){ let AV={}; const nn=s=>String(s||"").normalize("NFC").toLowerCase().replace(/[^a-z0-9ก-๙]/g,""); K.avSrc=d=>{ const f=AV[nn(d.name)]; return f?"avatars/"+f:""; }; fetch("avatars/map.json").then(r=>r.json()).then(m=>{ AV=m||{}; if(DB) render(); }).catch(()=>{}); }
   const esc=K.esc||(s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
   const PF={tt:{n:"TikTok",c:"#111"},fb:{n:"Facebook",c:"#1877f2"},ig:{n:"Instagram",c:"#d62976"},yt:{n:"YouTube",c:"#e62117"},x:{n:"X",c:"#444"},other:{n:"อื่น ๆ",c:"#888"}};
   const TIER={"ระดับประเทศ":"ระดับประเทศ","Micro":"Micro","Nano":"Nano"};
@@ -91,5 +93,5 @@
     try{ K.logEv&&K.logEv("export","kolresults"); }catch(e){} }
 
   window.renderKR=function(){ render(); load().then(()=>{ render(); const b=$("#t-kr"); if(b) b.textContent=DB.meta.reported+"/53"; }).catch(()=>{ const el=$("#kr"); if(el) el.innerHTML=`<div class="box">โหลดข้อมูลโพสต์ไม่สำเร็จ ลองกดรีเฟรช</div>`; }); };
-  load().then(()=>{ const b=$("#t-kr"); if(b) b.textContent=DB.meta.reported+"/53"; if(K.tab&&K.tab()==="kr") render(); }).catch(()=>{});
+  load().then(()=>{ const b=$("#t-kr"); if(b) b.textContent=DB.meta.reported+"/53"; if((K.tab&&K.tab()==="kr")||document.body.dataset.standalone) render(); }).catch(()=>{});
 })();
