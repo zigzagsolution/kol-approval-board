@@ -149,7 +149,7 @@
     const chip=(g,v,l,n)=>`<button type="button" class="chip${F[g]===v?" active":""}" data-g="${g}" data-v="${v}">${l}${n!=null?` <b>${n}</b>`:""}</button>`;
     el.innerHTML=`
     <section class="box kr-top">
-      <div class="kr-tt"><div><h2>ผลโพสต์ KOL · อวดเมืองโคราช</h2><span class="h-sub">ยอด ณ ${esc(DB.meta.asofTh)} · <span class="kr-manlg">ตัวเลขขีดเส้นใต้สีส้ม</span> = ทีมกรอกเอง (ระบบดึงไม่ได้)</span></div>
+      <div class="kr-tt"><div><h2>ผลโพสต์ KOL · อวดเมืองโคราช</h2><span class="h-sub">ยอด ณ ${esc(DB.meta.asofTh)}</span></div>
         <button class="btn" type="button" id="kr-xls">⬇ Excel ผลโพสต์</button></div>
       <div class="kr-kpis">
         <div class="kr-big good"><span>KOL โพสต์แล้ว</span><b>${DB.meta.reported}<small>/53 คน</small></b><em>เจ้าของสื่อยืนยัน</em></div>
